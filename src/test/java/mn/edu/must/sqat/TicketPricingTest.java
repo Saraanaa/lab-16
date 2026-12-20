@@ -115,4 +115,19 @@ class TicketPricingTest {
     void groupDiscountFollowsWeekendSurcharge() {
         assertEquals(10200, tp.finalPrice(30, true, 10));
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "0, true, 1, 0",
+        "5, true, 1, 0",
+        "6, true, 1, 6000",
+        "18, true, 1, 12000",
+        "65, true, 1, 4800",
+        "17, true, 10, 5100",
+        "65, true, 10, 4080"
+    })
+    @DisplayName("finalPrice: weekend ба group хөнгөлөлтийг насны ангиллуудаар шалгах")
+    void finalPriceAcrossAgePartitions(int age, boolean weekend, int groupSize, int expectedPrice) {
+        assertEquals(expectedPrice, tp.finalPrice(age, weekend, groupSize));
+    }
 }
