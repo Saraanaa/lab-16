@@ -58,6 +58,12 @@ class TicketPricingTest {
     }
 
     @Test
+    @DisplayName("finalPrice: groupSize 0 is invalid on weekend too")
+    void zeroWeekendGroupThrows() {
+        assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(30, true, 0));
+    }
+
+    @Test
     @DisplayName("finalPrice: амралтын өдөр үнэ нэмэгддэг (СУЛ тест!)")
     void weekendCostsMore() {
         // Лаб 11-ийн 'сул assert'-ын жишээ: чиглэлийг л шалгаж байна, ХЭМЖЭЭГ биш.
