@@ -47,7 +47,7 @@ public final class TicketPricing {
 
     /** Эцсийн үнэ: суурь + амралтын өдрийн нэмэгдэл + бүлгийн хөнгөлөлт. */
     public int finalPrice(int age, boolean weekend, int groupSize) {
-        if (groupSize < 1) {
+        if (groupSize < 0) {
             throw new IllegalArgumentException("groupSize 1-ээс багагүй байх ёстой");
         }
         int price = basePrice(age);
