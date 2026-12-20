@@ -1,0 +1,11 @@
+Command: git push origin protect-check:main
+
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote:
+remote: - Changes must be made through a pull request.
+remote: - Required status check "build" is expected.
+remote:
+! [remote rejected] protect-check -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Saraanaa/lab-16.git'
+
+Exit code: 1
